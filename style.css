@@ -5,23 +5,29 @@
 }
 
 :root {
-    --primary-purple: #7C3AED;
-    --light-purple: #9F7AEA;
-    --lighter-purple: #C4B5FD;
-    --bg-purple-light: #FBF9FF;
-    --bg-purple-lighter: #F5F2FF;
-    --blue: #6C8BAB;
-    --fusion-purple: #B19CD9;
-    --text-dark: #1F2937;
-    --text-medium: #6B7280;
+    /* 莫兰迪紫蓝灰 - 主色 */
+    --primary-purple: #9BA8B8;
+    --light-purple: #B5C2D4;
+    --lighter-purple: #D0D9E6;
+    /* 莫兰迪暖灰 - 背景 */
+    --bg-purple-light: #F5F3F0;
+    --bg-purple-lighter: #EAE8E3;
+    /* 莫兰迪蓝灰 */
+    --blue: #8E9AAF;
+    /* 莫兰迪融合紫 */
+    --fusion-purple: #C5CEDE;
+    /* 文字色 - 柔和深灰 */
+    --text-dark: #3D4044;
+    --text-medium: #7A7D82;
     --text-white: #FFFFFF;
-    --shadow-soft: 0 10px 40px rgba(124, 58, 237, 0.15);
-    --shadow-hover: 0 15px 50px rgba(124, 58, 237, 0.25);
+    /* 柔和阴影 */
+    --shadow-soft: 0 10px 40px rgba(155, 168, 184, 0.15);
+    --shadow-hover: 0 15px 50px rgba(155, 168, 184, 0.25);
 }
 
 html {
     scroll-behavior: smooth;
-    background-color: #F5F2FF !important;
+    background-color: #EAE8E3 !important;
     min-height: 100%;
 }
 
@@ -29,7 +35,7 @@ body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     color: var(--text-dark);
     overflow-x: hidden;
-    background: linear-gradient(to bottom, #FBF9FF 0%, #F5F2FF 100%) !important;
+    background: linear-gradient(to bottom, #F5F3F0 0%, #EAE8E3 100%) !important;
     background-attachment: fixed;
     background-repeat: no-repeat;
     min-height: 100vh;
@@ -44,7 +50,7 @@ body {
     z-index: 1000;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+    border-bottom: 1px solid rgba(155, 168, 184, 0.15);
     padding: 1.5rem 3rem;
     display: flex;
     justify-content: space-between;
@@ -849,10 +855,10 @@ body {
 .online-dot {
     width: 8px;
     height: 8px;
-    background: #10B981;
+    background: #A8B5C2;
     border-radius: 50%;
     animation: pulse 2s ease-in-out infinite;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 10px rgba(168, 181, 194, 0.5);
 }
 
 @keyframes pulse {
