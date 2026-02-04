@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知愈 | FeelingMosaic - 养育你的情绪</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="logo" onclick="showSection('home')">
+            知愈 <span class="logo-subtitle">| Feeling Mosaic</span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link" onclick="showSection('emotion')">情绪觉察</a>
+            <a class="nav-link" onclick="showSection('methodology')">四阶训练</a>
+            <a class="nav-link" onclick="showSection('sensory')">感官实验室</a>
+            <a class="nav-link" onclick="showSection('about')">关于我们</a>
+            <button class="cta-button" onclick="showSection('join')">加入我们</button>
+        </div>
+        <button class="mobile-menu-button" onclick="toggleMobileMenu()">☰</button>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a class="mobile-nav-link" onclick="showSection('home'); toggleMobileMenu()">首页</a>
+        <a class="mobile-nav-link" onclick="showSection('emotion'); toggleMobileMenu()">情绪觉察</a>
+        <a class="mobile-nav-link" onclick="showSection('methodology'); toggleMobileMenu()">四阶训练</a>
+        <a class="mobile-nav-link" onclick="showSection('about'); toggleMobileMenu()">关于我们</a>
+        <a class="mobile-nav-link" onclick="showSection('sensory'); toggleMobileMenu()">感官实验室</a>
+        <button class="cta-button" onclick="showSection('join'); toggleMobileMenu()">加入我们</button>
+    </div>
+
+    <!-- 首页 -->
+    <section class="page-section" id="home">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">养育你的情绪</h1>
+            <p class="hero-question">你有多久，没能好好说出自己的感受了？</p>
+            <div class="hero-manifesto">
+                <p>在这个要求我们"积极"、"正能量"的世界里，我们学会了压抑、忽略、逃避那些"不合时宜"的情绪。</p>
+                <p style="margin-top: 1rem;">但情绪不会因为被忽视而消失，它们只会以更隐秘的方式影响你——失眠、焦虑、人际冲突、莫名的空虚感。</p>
+                <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-purple);">知愈相信：表达情绪的能力，是可以被系统训练的。</p>
+            </div>
+            <div class="hero-cta">
+                <button class="hero-button" onclick="showSection('emotion')">
+                    开始今天的情绪觉察
+                </button>
+                <span class="hero-subtitle">按下此键，开启一段自我关怀的旅程</span>
+            </div>
+
+            <div style="margin-top: 3rem; animation: fadeInUp 1s ease-out 1s backwards;">
+                <button class="cta-button" style="font-size: 1.1rem; padding: 1rem 2.5rem;" onclick="showSection('join')">
+                    💌 加入我们，成为种子用户
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 情绪命名页面 -->
+    <section class="page-section hidden content-section" id="emotion">
+        <h2 class="section-title">为你的感受，找到一个名字</h2>
+
+        <div class="emotion-wheel" id="emotionWheel">
+            <!-- 情绪卡片将由JavaScript生成 -->
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+                找到情绪的名字后，如何系统训练表达能力？
+            </p>
+            <button class="hero-button" onclick="showSection('methodology')">
+                探索四阶训练体系 →
+            </button>
+        </div>
+    </section>
+
+    <!-- 感官写作页面 -->
+    <section class="page-section hidden content-section" id="sensory">
+        <h2 class="section-title">感官写作实验室</h2>
+
+        <div class="section-intro">
+            <p>这是知愈的核心创新：通过五感描述，打通语言与神经的连接。</p>
+            <p style="margin-top: 1rem;">当你能用视觉、听觉、触觉、嗅觉、味觉来描述情绪，大脑会建立新的神经通路，让抽象的感受变得具象可感。</p>
+        </div>
+
+        <div class="today-word">
+            <div class="today-word-label">今日词汇</div>
+            <div class="today-word-text">犹豫</div>
+        </div>
+
+        <div class="examples-grid">
+            <div class="example-card">
+                <h3 class="example-title">犹豫</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">像站在迷雾中的十字路口，两条路都看不清尽头，脚下的影子被拉长成模糊的两道</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">心跳声在寂静里格外清晰，一下快一下慢，像钟摆在两个选择间摇摆不定</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">指尖发麻，手心微微出汗，像抓住了什么又随时会松开</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3 class="example-title">野心</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">眼前是一座高耸入云的山峰，顶端在阳光下闪烁金光，路径陡峭却清晰可见</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">心脏像擂鼓般有力跳动，血液在耳边呼啸，像战场上的号角</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">拳头握紧时指甲扣进掌心，肌肉紧绷蓄势待发，像弓弦拉满</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3 class="example-title">安全感</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">像被温暖的灯光环绕，四周的轮廓柔和而清晰，没有阴影可以藏匿威胁</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">呼吸悠长平稳，能听见自己心跳的节奏，规律而沉稳</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">身体放松下沉，像被柔软的羽绒包裹，每一寸肌肤都不必紧绷</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3 class="example-title">遗憾</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">像透过雾气看一幅画，色彩依稀可辨却永远隔着一层，触不到也抓不住</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">心里回响着当时没说出口的话，一遍遍重播，每次都更加清晰又更加无力</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">胸口像压着一块温热的石头，不痛却沉重，随着呼吸一起起伏</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-interaction">
+            <h3 class="interaction-title">现在轮到你了，试试用感官描述"犹豫"</h3>
+            <textarea
+                id="userInput"
+                class="text-input"
+                placeholder="从五感出发，写下你对它的感受吧。
+
+视觉：你看到了什么？
+听觉：你听到了什么？
+触觉：你的身体有什么感觉？
+嗅觉：空气中有什么气味？
+味觉：嘴里是什么滋味？"
+            ></textarea>
+            <button class="submit-button" onclick="showModal()">完成我的创作</button>
+        </div>
+    </section>
+
+    <!-- 方法论页面 -->
+    <section class="page-section hidden content-section" id="methodology">
+        <h2 class="section-title">在知愈，完成一场情绪表达能力的系统进化</h2>
+        <div class="section-intro">
+            我们用四个阶梯，陪你从"说不出感受"走向"精准表达自我"。
+            每一阶都对应一种核心能力，每一步都有具体的工具支持。
+        </div>
+
+        <div class="methodology-steps">
+            <div class="methodology-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">第一阶：精准命名</h3>
+                    <p class="step-description">从"我很难受"到"我感到怅然若失"——当你能精准说出感受的名字，那个困住你的情绪就失去了一半力量。</p>
+                    <div class="step-features">
+                        <span class="step-feature">情绪轮盘</span>
+                        <span class="step-feature">64种核心情绪词库</span>
+                        <span class="step-feature">AI引导式提问</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        情绪轮盘：8大核心情绪 × 8种衍生情绪，覆盖人类情感光谱
+                    </p>
+                    <span class="step-status">✅ 已上线</span>
+                </div>
+            </div>
+
+            <div class="methodology-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">第二阶：深度觉察</h3>
+                    <p class="step-description">情绪不只是"感觉"，它有身体信号、思维模式、行为冲动。看见它的全貌，你才能真正理解自己。</p>
+                    <div class="step-features">
+                        <span class="step-feature">AI对话引擎</span>
+                        <span class="step-feature">情绪解析报告</span>
+                        <span class="step-feature">模式识别</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        AI对话：在安全的对话中，逐层剥开情绪的洋葱
+                    </p>
+                    <span class="step-status coming-soon">🔜 即将开放</span>
+                </div>
+            </div>
+
+            <div class="methodology-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">第三阶：具身表达</h3>
+                    <p class="step-description">用眼耳鼻舌身，把抽象的情绪变成可感知的语言。这是一场打通神经通路的创造性训练。</p>
+                    <div class="step-features">
+                        <span class="step-feature">感官写作实验室</span>
+                        <span class="step-feature">五感描述训练</span>
+                        <span class="step-feature">作品展示</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        感官写作实验室：独家方法，已上线体验
+                    </p>
+                    <span class="step-status">✅ 已上线</span>
+                </div>
+            </div>
+
+            <div class="methodology-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">第四阶：自我关怀</h3>
+                    <p class="step-description">当你学会温柔地说出感受，就能给自己最有力的支持。情绪管理的终点，是与自己和解。</p>
+                    <div class="step-features">
+                        <span class="step-feature">情绪能量站</span>
+                        <span class="step-feature">自我对话模板</span>
+                        <span class="step-feature">成长记录</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        情绪能量站：为不同情绪定制的自我关怀方案
+                    </p>
+                    <span class="step-status coming-soon">🔜 即将开放</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+                想了解是谁在打造这个产品？
+            </p>
+            <button class="hero-button" onclick="showSection('about')">
+                认识创始团队 →
+            </button>
+        </div>
+    </section>
+
+    <!-- 关于我们页面 -->
+    <section class="page-section hidden content-section" id="about">
+        <h2 class="section-title">关于我们</h2>
+
+        <div class="about-story">
+            <h3 class="about-story-title">我们的故事</h3>
+            <p class="about-story-text">
+                知愈诞生于一个简单的观察：我们花了十几年学习数学、外语、专业技能，
+                却从未有人教过我们如何理解和表达自己的情绪。
+            </p>
+            <p class="about-story-text">
+                当"我很难受"成为我们情绪词汇的极限，当"想开点"成为安慰的标准答案，
+                我们意识到：情绪表达能力的缺失，正在成为这一代人心理健康的最大隐患。
+            </p>
+            <p class="about-story-text">
+                知愈不是心理咨询平台，也不是冥想App。我们是一个情绪表达能力训练平台，
+                用系统化的方法、可操作的工具，帮你找回那个能精准说出"我感到怅然若失"的自己。
+            </p>
+        </div>
+
+        <h3 style="font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 2rem;">团队的灵魂</h3>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-role">创始人</div>
+                <div class="member-name">Aito</div>
+                <p class="member-description">
+                    一个情绪的观察者与翻译者。在和人们多年的交往与沟通中，深感"情绪失语"是现代人孤独与冲突的根源，决心用产品重建表达的通路。
+                </p>
+            </div>
+
+            <div class="team-member recruitment-card">
+                <div class="recruitment-title">🔍 寻找技术诗人</div>
+                <div class="member-role">联合创始人 - 技术</div>
+                <p class="member-description">
+                    我们需要的不只是写代码的人，而是愿意用技术创造温暖体验的伙伴。
+                    你将主导产品的技术架构、AI模型训练、用户体验设计。
+                </p>
+                <p class="member-description" style="margin-top: 1rem; font-weight: 600;">
+                    如果你相信技术应该服务于人的成长，欢迎联系我们。
+                </p>
+            </div>
+
+            <div class="team-member recruitment-card">
+                <div class="recruitment-title">🔍 寻找心理科学守门人</div>
+                <div class="member-role">联合创始人 - 心理科学</div>
+                <p class="member-description">
+                    我们需要心理学、神经科学或认知科学背景的伙伴，确保每一个功能
+                    都建立在科学基础上，每一句引导话术都经得起学术推敲。
+                </p>
+                <p class="member-description" style="margin-top: 1rem; font-weight: 600;">
+                    如果你既懂理论又接地气，这里是你的舞台。
+                </p>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h3 class="contact-title">联系我们</h3>
+            <p style="font-size: 1.1rem; color: var(--text-medium); margin-bottom: 1rem;">
+                邮箱：<a href="mailto:yinji_aito@yeah.net" class="contact-email">yinji_aito@yeah.net</a>
+            </p>
+            <p style="color: var(--text-medium);">
+                合作咨询、媒体采访、投资洽谈，欢迎来信
+            </p>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+                想体验我们的核心创新功能？
+            </p>
+            <button class="hero-button" onclick="showSection('sensory')">
+                🎨 进入感官写作实验室 →
+            </button>
+        </div>
+    </section>
+
+    <!-- 加入我们页面 -->
+    <section class="page-section hidden content-section" id="join">
+        <h2 class="section-title">加入我们，一起养育情绪</h2>
+
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="about-story">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="font-size: 3rem; color: var(--primary-purple); font-weight: 700; margin-bottom: 0.5rem;" id="joinCount">327</div>
+                    <div style="font-size: 1.1rem; color: var(--text-medium); margin-bottom: 1rem;">人已加入知愈种子用户</div>
+
+                    <div class="activity-indicators">
+                        <div class="online-indicator">
+                            <span class="online-dot"></span>
+                            <span id="onlineCount">12</span> 人正在浏览
+                        </div>
+                        <div class="activity-badge">
+                            <span class="activity-icon">✍️</span>
+                            <span>刚刚有人提交了表单</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="about-story-text" style="text-align: center;">
+                    每一个愿意探索内心的人，都值得被看见。<br>
+                    留下你的联系方式，成为首批种子用户，一起见证这个产品的诞生。
+                </p>
+
+                <div style="background: var(--bg-purple-lighter); padding: 2rem; border-radius: 20px; margin: 2rem 0;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                        <span>✅</span>
+                        <span><strong>优先内测资格</strong>：抢先体验完整功能</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                        <span>✅</span>
+                        <span><strong>早鸟专属优惠</strong>：正式上线时享受特别折扣</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span>✅</span>
+                        <span><strong>共建者身份</strong>：你的反馈将直接影响产品迭代</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">邮箱地址 *</label>
+                    <input
+                        type="email"
+                        class="form-input"
+                        id="joinEmail"
+                        placeholder="your.email@example.com"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">你最期待的功能（可选）</label>
+                    <textarea
+                        class="form-input form-textarea"
+                        id="joinExpectations"
+                        placeholder="告诉我们你的想法..."
+                    ></textarea>
+                </div>
+
+                <button class="submit-button" onclick="submitJoinForm()">
+                    确认加入
+                </button>
+
+                <p style="font-size: 0.9rem; color: var(--text-medium); text-align: center; margin-top: 1.5rem;">
+                    我们承诺保护你的隐私，不会将你的信息用于任何第三方用途
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 留资模态框 -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">✕</button>
+            <h3 class="modal-title">你的表达很动人</h3>
+            <p class="modal-text">
+                每一个愿意探索内心的人，都值得被看见。知愈正在开发完整的情绪表达训练平台，我们诚邀你成为首批种子用户，一起见证这个产品的诞生。
+            </p>
+            <p class="modal-text">
+                留下你的联系方式，我们将在内测开放时第一时间通知你。
+            </p>
+
+            <div class="form-group">
+                <label class="form-label">邮箱地址 *</label>
+                <input
+                    type="email"
+                    class="form-input"
+                    id="emailInput"
+                    placeholder="your.email@example.com"
+                    required
+                />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">你最期待的功能（可选）</label>
+                <textarea
+                    class="form-input form-textarea"
+                    id="expectationsInput"
+                    placeholder="告诉我们你的想法..."
+                ></textarea>
+            </div>
+
+            <div class="promises">
+                <div class="promise-item">
+                    <span>✅</span>
+                    <span><strong>优先内测资格</strong>：抢先体验完整功能</span>
+                </div>
+                <div class="promise-item">
+                    <span>✅</span>
+                    <span><strong>早鸟专属优惠</strong>：正式上线时享受特别折扣</span>
+                </div>
+                <div class="promise-item">
+                    <span>✅</span>
+                    <span><strong>共建者身份</strong>：你的反馈将直接影响产品迭代</span>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="modal-button modal-button-secondary" onclick="closeModal()">
+                    暂不加入
+                </button>
+                <button class="modal-button modal-button-primary" onclick="submitForm()">
+                    确认加入
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
