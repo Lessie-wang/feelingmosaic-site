@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知愈 | FeelingMosaic - 养育你的情绪</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #7C3AED;
+            --light-purple: #9F7AEA;
+            --lighter-purple: #C4B5FD;
+            --bg-purple-light: #FBF9FF;
+            --bg-purple-lighter: #F5F2FF;
+            --blue: #6C8BAB;
+            --fusion-purple: #B19CD9;
+            --text-dark: #1F2937;
+            --text-medium: #6B7280;
+            --text-white: #FFFFFF;
+            --shadow-soft: 0 10px 40px rgba(124, 58, 237, 0.15);
+            --shadow-hover: 0 15px 50px rgba(124, 58, 237, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: #F5F2FF !important;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #FBF9FF 0%, #F5F2FF 100%) !important;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 3rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            letter-spacing: -0.5px;
+            cursor: pointer;
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-medium);
+            margin-left: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-purple);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-purple);
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, var(--light-purple) 0%, var(--primary-purple) 100%);
+            color: var(--text-white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 28px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .mobile-menu-button {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-purple);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--bg-purple-lighter);
+            cursor: pointer;
+        }
+
+        /* 页面容器 */
+        .page-section {
+            min-height: 100vh;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* 首页 */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .hero-question {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2.5rem;
+            line-height: 1.4;
+        }
+
+        .hero-manifesto {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-button {
+            background: linear-gradient(90deg, var(--light-purple) 0%, var(--primary-purple) 100%);
+            color: var(--text-white);
+            padding: 1.25rem 3rem;
+            border-radius: 35px;
+            border: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.3);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 60px rgba(124, 58, 237, 0.4);
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        /* 内容区域 */
+        .content-section {
+            padding: 6rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            text-align: center;
+            margin-bottom: 4rem;
+            letter-spacing: -1px;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            line-height: 1.8;
+        }
+
+        /* 情绪轮盘 */
+        .emotion-wheel {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .emotion-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .emotion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .emotion-card.active {
+            border: 2px solid var(--primary-purple);
+        }
+
+        .emotion-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .emotion-definition {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .emotion-question {
+            font-size: 0.9rem;
+            color: var(--primary-purple);
+            font-style: italic;
+        }
+
+        .emotion-derivatives {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(124, 58, 237, 0.1);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .derivative-item {
+            padding: 0.75rem;
+            background: var(--bg-purple-lighter);
+            border-radius: 16px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .derivative-item:hover {
+            background: var(--lighter-purple);
+            transform: translateX(5px);
+        }
+
+        /* 感官写作 */
+        .today-word {
+            background: linear-gradient(135deg, var(--primary-purple), var(--light-purple));
+            color: white;
+            padding: 2rem 3rem;
+            border-radius: 28px;
+            text-align: center;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .today-word-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .today-word-text {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .example-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .example-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .sensory-item {
+            padding: 1rem;
+            background: var(--bg-purple-lighter);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-purple);
+        }
+
+        .sensory-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sensory-text {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .user-interaction {
+            background: white;
+            padding: 3rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .interaction-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 200px;
+            padding: 1.5rem;
+            border: 2px solid var(--lighter-purple);
+            border-radius: 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            line-height: 1.7;
+            resize: vertical;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(90deg, var(--light-purple) 0%, var(--primary-purple) 100%);
+            color: white;
+            padding: 1.25rem;
+            border-radius: 28px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .modal-text {
+            font-size: 1rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--lighter-purple);
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .promises {
+            background: var(--bg-purple-lighter);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .promise-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .promise-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-button {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 20px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-button-primary {
+            background: linear-gradient(90deg, var(--light-purple) 0%, var(--primary-purple) 100%);
+            color: white;
+        }
+
+        .modal-button-secondary {
+            background: var(--bg-purple-lighter);
+            color: var(--text-dark);
+        }
+
+        .modal-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-button:hover {
+            color: var(--text-dark);
+            transform: rotate(90deg);
+        }
+
+        /* 方法论 */
+        .methodology-steps {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .methodology-step {
+            background: white;
+            padding: 3rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-purple), var(--light-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 1rem;
+        }
+
+        .step-description {
+            font-size: 1rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-feature {
+            padding: 0.5rem 1rem;
+            background: var(--bg-purple-lighter);
+            border-radius: 16px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .step-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--primary-purple);
+            color: white;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .step-status.coming-soon {
+            background: var(--text-medium);
+        }
+
+        /* 关于我们 */
+        .about-story {
+            background: white;
+            padding: 3rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 4rem;
+        }
+
+        .about-story-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 2rem;
+        }
+
+        .about-story-text {
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+
+        .member-role {
+            font-size: 0.9rem;
+            color: var(--primary-purple);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .member-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .member-description {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        .recruitment-card {
+            background: linear-gradient(135deg, var(--bg-purple-lighter), var(--lighter-purple));
+            border: 2px dashed var(--primary-purple);
+        }
+
+        .recruitment-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 1rem;
+        }
+
+        .contact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+
+        .contact-email {
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .contact-email:hover {
+            text-decoration: underline;
+        }
+
+        /* 在线指示器 */
+        .online-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(124, 58, 237, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin: 0.5rem;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #10B981;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .activity-indicators {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .activity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: fadeInScale 0.5s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .activity-icon {
+            font-size: 1rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .emotion-wheel {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo-subtitle {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            #home {
+                min-height: 100vh;
+                padding: 100px 1rem 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-question {
+                font-size: 1.3rem;
+            }
+
+            .hero-manifesto {
+                font-size: 1rem;
+            }
+
+            .hero-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                padding: 0 1rem;
+            }
+
+            .content-section {
+                padding: 4rem 1rem;
+            }
+
+            .emotion-wheel {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .emotion-derivatives {
+                grid-template-columns: 1fr;
+            }
+
+            .today-word {
+                padding: 1.5rem;
+            }
+
+            .today-word-text {
+                font-size: 2rem;
+            }
+
+            .example-card {
+                padding: 2rem;
+            }
+
+            .example-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                width: 95%;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .methodology-step {
+                flex-direction: column;
+                padding: 2rem;
+            }
+
+            .step-title {
+                font-size: 1.5rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-story,
+            .contact-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="logo" onclick="showSection('home')">
+            知愈 <span class="logo-subtitle">| Feeling Mosaic</span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link" onclick="showSection('emotion')">情绪觉察</a>
+            <a class="nav-link" onclick="showSection('methodology')">四阶训练</a>
+            <a class="nav-link" onclick="showSection('sensory')">感官实验室</a>
+            <a class="nav-link" onclick="showSection('about')">关于我们</a>
+            <button class="cta-button" onclick="showSection('join')">加入我们</button>
+        </div>
+        <button class="mobile-menu-button" onclick="toggleMobileMenu()">☰</button>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a class="mobile-nav-link" onclick="showSection('home'); toggleMobileMenu()">首页</a>
+        <a class="mobile-nav-link" onclick="showSection('emotion'); toggleMobileMenu()">情绪觉察</a>
+        <a class="mobile-nav-link" onclick="showSection('methodology'); toggleMobileMenu()">四阶训练</a>
+        <a class="mobile-nav-link" onclick="showSection('about'); toggleMobileMenu()">关于我们</a>
+        <a class="mobile-nav-link" onclick="showSection('sensory'); toggleMobileMenu()">感官实验室</a>
+        <button class="cta-button" onclick="showSection('join'); toggleMobileMenu()">加入我们</button>
+    </div>
+
+    <!-- 首页 -->
+    <section class="page-section" id="home">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">养育你的情绪</h1>
+            <p class="hero-question">你有多久，没能好好说出自己的感受了？</p>
+            <div class="hero-manifesto">
+                <p>在这个要求我们"积极"、"正能量"的世界里，我们学会了压抑、忽略、逃避那些"不合时宜"的情绪。</p>
+                <p style="margin-top: 1rem;">但情绪不会因为被忽视而消失，它们只会以更隐秘的方式影响你——失眠、焦虑、人际冲突、莫名的空虚感。</p>
+                <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-purple);">知愈相信：表达情绪的能力，是可以被系统训练的。</p>
+            </div>
+            <div class="hero-cta">
+                <button class="hero-button" onclick="showSection('emotion')">
+                    开始今天的情绪觉察
+                </button>
+                <span class="hero-subtitle">按下此键，开启一段自我关怀的旅程</span>
+            </div>
+            
+            <div style="margin-top: 3rem; animation: fadeInUp 1s ease-out 1s backwards;">
+                <button class="cta-button" style="font-size: 1.1rem; padding: 1rem 2.5rem;" onclick="showSection('join')">
+                    💌 加入我们，成为种子用户
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 情绪命名页面 -->
+    <section class="page-section hidden content-section" id="emotion">
+        <h2 class="section-title">为你的感受，找到一个名字</h2>
+        
+        <div class="emotion-wheel" id="emotionWheel">
+            <!-- 情绪卡片将由JavaScript生成 -->
+        </div>
+        
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+                找到情绪的名字后，如何系统训练表达能力？
+            </p>
+            <button class="hero-button" onclick="showSection('methodology')">
+                探索四阶训练体系 →
+            </button>
+        </div>
+    </section>
+
+    <!-- 感官写作页面 -->
+    <section class="page-section hidden content-section" id="sensory">
+        <h2 class="section-title">感官写作实验室</h2>
+        
+        <div class="section-intro">
+            <p>这是知愈的核心创新：通过五感描述，打通语言与神经的连接。</p>
+            <p style="margin-top: 1rem;">当你能用视觉、听觉、触觉、嗅觉、味觉来描述情绪，大脑会建立新的神经通路，让抽象的感受变得具象可感。</p>
+        </div>
+
+        <div class="today-word">
+            <div class="today-word-label">今日词汇</div>
+            <div class="today-word-text">犹豫</div>
+        </div>
+
+        <div class="examples-grid">
+            <div class="example-card">
+                <h3 class="example-title">犹豫</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">像站在迷雾中的十字路口，两条路都看不清尽头，脚下的影子被拉长成模糊的两道</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">心跳声在寂静里格外清晰，一下快一下慢，像钟摆在两个选择间摇摆不定</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">指尖发麻，手心微微出汗，像抓住了什么又随时会松开</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3 class="example-title">野心</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">眼前是一座高耸入云的山峰，顶端在阳光下闪烁金光，路径陡峭却清晰可见</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">心脏像擂鼓般有力跳动，血液在耳边呼啸，像战场上的号角</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">拳头握紧时指甲扣进掌心，肌肉紧绷蓄势待发，像弓弦拉满</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3 class="example-title">安全感</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">像被温暖的灯光环绕，四周的轮廓柔和而清晰，没有阴影可以藏匿威胁</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">呼吸悠长平稳，能听见自己心跳的节奏，规律而沉稳</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">身体放松下沉，像被柔软的羽绒包裹，每一寸肌肤都不必紧绷</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <h3 class="example-title">遗憾</h3>
+                <div class="sensory-item">
+                    <div class="sensory-label">视觉</div>
+                    <div class="sensory-text">像透过雾气看一幅画，色彩依稀可辨却永远隔着一层，触不到也抓不住</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">听觉</div>
+                    <div class="sensory-text">心里回响着当时没说出口的话，一遍遍重播，每次都更加清晰又更加无力</div>
+                </div>
+                <div class="sensory-item">
+                    <div class="sensory-label">触觉</div>
+                    <div class="sensory-text">胸口像压着一块温热的石头，不痛却沉重，随着呼吸一起起伏</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-interaction">
+            <h3 class="interaction-title">现在轮到你了，试试用感官描述"犹豫"</h3>
+            <textarea 
+                id="userInput"
+                class="text-input" 
+                placeholder="从五感出发，写下你对它的感受吧。
+
+视觉：你看到了什么？
+听觉：你听到了什么？
+触觉：你的身体有什么感觉？
+嗅觉：空气中有什么气味？
+味觉：嘴里是什么滋味？"
+            ></textarea>
+            <button class="submit-button" onclick="showModal()">完成我的创作</button>
+        </div>
+    </section>
+
+    <!-- 方法论页面 -->
+    <section class="page-section hidden content-section" id="methodology">
+        <h2 class="section-title">在知愈，完成一场情绪表达能力的系统进化</h2>
+        <div class="section-intro">
+            我们用四个阶梯，陪你从"说不出感受"走向"精准表达自我"。
+            每一阶都对应一种核心能力，每一步都有具体的工具支持。
+        </div>
+
+        <div class="methodology-steps">
+            <div class="methodology-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">第一阶：精准命名</h3>
+                    <p class="step-description">从"我很难受"到"我感到怅然若失"——当你能精准说出感受的名字，那个困住你的情绪就失去了一半力量。</p>
+                    <div class="step-features">
+                        <span class="step-feature">情绪轮盘</span>
+                        <span class="step-feature">64种核心情绪词库</span>
+                        <span class="step-feature">AI引导式提问</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        情绪轮盘：8大核心情绪 × 8种衍生情绪，覆盖人类情感光谱
+                    </p>
+                    <span class="step-status">✅ 已上线</span>
+                </div>
+            </div>
+
+            <div class="methodology-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">第二阶：深度觉察</h3>
+                    <p class="step-description">情绪不只是"感觉"，它有身体信号、思维模式、行为冲动。看见它的全貌，你才能真正理解自己。</p>
+                    <div class="step-features">
+                        <span class="step-feature">AI对话引擎</span>
+                        <span class="step-feature">情绪解析报告</span>
+                        <span class="step-feature">模式识别</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        AI对话：在安全的对话中，逐层剥开情绪的洋葱
+                    </p>
+                    <span class="step-status coming-soon">🔜 即将开放</span>
+                </div>
+            </div>
+
+            <div class="methodology-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">第三阶：具身表达</h3>
+                    <p class="step-description">用眼耳鼻舌身，把抽象的情绪变成可感知的语言。这是一场打通神经通路的创造性训练。</p>
+                    <div class="step-features">
+                        <span class="step-feature">感官写作实验室</span>
+                        <span class="step-feature">五感描述训练</span>
+                        <span class="step-feature">作品展示</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        感官写作实验室：独家方法，已上线体验
+                    </p>
+                    <span class="step-status">✅ 已上线</span>
+                </div>
+            </div>
+
+            <div class="methodology-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">第四阶：自我关怀</h3>
+                    <p class="step-description">当你学会温柔地说出感受，就能给自己最有力的支持。情绪管理的终点，是与自己和解。</p>
+                    <div class="step-features">
+                        <span class="step-feature">情绪能量站</span>
+                        <span class="step-feature">自我对话模板</span>
+                        <span class="step-feature">成长记录</span>
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--text-medium); margin: 1rem 0;">
+                        情绪能量站：为不同情绪定制的自我关怀方案
+                    </p>
+                    <span class="step-status coming-soon">🔜 即将开放</span>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+                想了解是谁在打造这个产品？
+            </p>
+            <button class="hero-button" onclick="showSection('about')">
+                认识创始团队 →
+            </button>
+        </div>
+    </section>
+
+    <!-- 关于我们页面 -->
+    <section class="page-section hidden content-section" id="about">
+        <h2 class="section-title">关于我们</h2>
+        
+        <div class="about-story">
+            <h3 class="about-story-title">我们的故事</h3>
+            <p class="about-story-text">
+                知愈诞生于一个简单的观察：我们花了十几年学习数学、外语、专业技能，
+                却从未有人教过我们如何理解和表达自己的情绪。
+            </p>
+            <p class="about-story-text">
+                当"我很难受"成为我们情绪词汇的极限，当"想开点"成为安慰的标准答案，
+                我们意识到：情绪表达能力的缺失，正在成为这一代人心理健康的最大隐患。
+            </p>
+            <p class="about-story-text">
+                知愈不是心理咨询平台，也不是冥想App。我们是一个情绪表达能力训练平台，
+                用系统化的方法、可操作的工具，帮你找回那个能精准说出"我感到怅然若失"的自己。
+            </p>
+        </div>
+
+        <h3 style="font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 2rem;">团队的灵魂</h3>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-role">创始人</div>
+                <div class="member-name">Aito</div>
+                <p class="member-description">
+                    一个情绪的观察者与翻译者。在和人们多年的交往与沟通中，深感"情绪失语"是现代人孤独与冲突的根源，决心用产品重建表达的通路。
+                </p>
+            </div>
+            
+            <div class="team-member recruitment-card">
+                <div class="recruitment-title">🔍 寻找技术诗人</div>
+                <div class="member-role">联合创始人 - 技术</div>
+                <p class="member-description">
+                    我们需要的不只是写代码的人，而是愿意用技术创造温暖体验的伙伴。
+                    你将主导产品的技术架构、AI模型训练、用户体验设计。
+                </p>
+                <p class="member-description" style="margin-top: 1rem; font-weight: 600;">
+                    如果你相信技术应该服务于人的成长，欢迎联系我们。
+                </p>
+            </div>
+            
+            <div class="team-member recruitment-card">
+                <div class="recruitment-title">🔍 寻找心理科学守门人</div>
+                <div class="member-role">联合创始人 - 心理科学</div>
+                <p class="member-description">
+                    我们需要心理学、神经科学或认知科学背景的伙伴，确保每一个功能
+                    都建立在科学基础上，每一句引导话术都经得起学术推敲。
+                </p>
+                <p class="member-description" style="margin-top: 1rem; font-weight: 600;">
+                    如果你既懂理论又接地气，这里是你的舞台。
+                </p>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h3 class="contact-title">联系我们</h3>
+            <p style="font-size: 1.1rem; color: var(--text-medium); margin-bottom: 1rem;">
+                邮箱：<a href="/cdn-cgi/l/email-protection#2851414642417749415c4768514d494006464d5c" class="contact-email"><span class="__cf_email__" data-cfemail="87feeee9edeed8e6eef3e8c7fee2e6efa9e9e2f3">[email&#160;protected]</span></a>
+            </p>
+            <p style="color: var(--text-medium);">
+                合作咨询、媒体采访、投资洽谈，欢迎来信
+            </p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+                想体验我们的核心创新功能？
+            </p>
+            <button class="hero-button" onclick="showSection('sensory')">
+                🎨 进入感官写作实验室 →
+            </button>
+        </div>
+    </section>
+
+    <!-- 加入我们页面 -->
+    <section class="page-section hidden content-section" id="join">
+        <h2 class="section-title">加入我们，一起养育情绪</h2>
+        
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="about-story">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="font-size: 3rem; color: var(--primary-purple); font-weight: 700; margin-bottom: 0.5rem;" id="joinCount">327</div>
+                    <div style="font-size: 1.1rem; color: var(--text-medium); margin-bottom: 1rem;">人已加入知愈种子用户</div>
+                    
+                    <div class="activity-indicators">
+                        <div class="online-indicator">
+                            <span class="online-dot"></span>
+                            <span id="onlineCount">12</span> 人正在浏览
+                        </div>
+                        <div class="activity-badge">
+                            <span class="activity-icon">✍️</span>
+                            <span>刚刚有人提交了表单</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="about-story-text" style="text-align: center;">
+                    每一个愿意探索内心的人，都值得被看见。<br>
+                    留下你的联系方式，成为首批种子用户，一起见证这个产品的诞生。
+                </p>
+                
+                <div style="background: var(--bg-purple-lighter); padding: 2rem; border-radius: 20px; margin: 2rem 0;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                        <span>✅</span>
+                        <span><strong>优先内测资格</strong>：抢先体验完整功能</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                        <span>✅</span>
+                        <span><strong>早鸟专属优惠</strong>：正式上线时享受特别折扣</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span>✅</span>
+                        <span><strong>共建者身份</strong>：你的反馈将直接影响产品迭代</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">邮箱地址 *</label>
+                    <input
+                        type="email"
+                        class="form-input"
+                        id="joinEmail"
+                        placeholder="your.email@example.com"
+                        required
+                    />
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">你最期待的功能（可选）</label>
+                    <textarea
+                        class="form-input form-textarea"
+                        id="joinExpectations"
+                        placeholder="告诉我们你的想法..."
+                    ></textarea>
+                </div>
+                
+                <button class="submit-button" onclick="submitJoinForm()">
+                    确认加入
+                </button>
+                
+                <p style="font-size: 0.9rem; color: var(--text-medium); text-align: center; margin-top: 1.5rem;">
+                    我们承诺保护你的隐私，不会将你的信息用于任何第三方用途
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 留资模态框 -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">✕</button>
+            <h3 class="modal-title">你的表达很动人</h3>
+            <p class="modal-text">
+                每一个愿意探索内心的人，都值得被看见。知愈正在开发完整的情绪表达训练平台，我们诚邀你成为首批种子用户，一起见证这个产品的诞生。
+            </p>
+            <p class="modal-text">
+                留下你的联系方式，我们将在内测开放时第一时间通知你。
+            </p>
+            
+            <div class="form-group">
+                <label class="form-label">邮箱地址 *</label>
+                <input
+                    type="email"
+                    class="form-input"
+                    id="emailInput"
+                    placeholder="your.email@example.com"
+                    required
+                />
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">你最期待的功能（可选）</label>
+                <textarea
+                    class="form-input form-textarea"
+                    id="expectationsInput"
+                    placeholder="告诉我们你的想法..."
+                ></textarea>
+            </div>
+
+            <div class="promises">
+                <div class="promise-item">
+                    <span>✅</span>
+                    <span><strong>优先内测资格</strong>：抢先体验完整功能</span>
+                </div>
+                <div class="promise-item">
+                    <span>✅</span>
+                    <span><strong>早鸟专属优惠</strong>：正式上线时享受特别折扣</span>
+                </div>
+                <div class="promise-item">
+                    <span>✅</span>
+                    <span><strong>共建者身份</strong>：你的反馈将直接影响产品迭代</span>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="modal-button modal-button-secondary" onclick="closeModal()">
+                    暂不加入
+                </button>
+                <button class="modal-button modal-button-primary" onclick="submitForm()">
+                    确认加入
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // 情绪数据
+        const emotionsData = {
+            '喜悦': {
+                definition: '一种积极愉悦的情绪状态，源于愿望的满足或美好事物的发生',
+                question: '什么让你感到快乐？这份快乐是持久的还是短暂的？',
+                derivatives: ['宁静', '狂喜', '爱意', '乐观', '满足', '自豪', '愉快', '感激']
+            },
+            '悲伤': {
+                definition: '一种消极情绪，通常由失去、挫折或不如意引发',
+                question: '你的悲伤里，藏着什么样的失去？',
+                derivatives: ['失落', '沮丧', '忧郁', '孤独', '怀念', '遗憾', '绝望', '心碎']
+            },
+            '愤怒': {
+                definition: '一种强烈的不满情绪，常伴随着对抗或改变现状的冲动',
+                question: '你的愤怒在保护什么？它想改变什么？',
+                derivatives: ['恼怒', '愤慨', '暴怒', '怨恨', '敌意', '挫败', '嫉妒', '不满']
+            },
+            '恐惧': {
+                definition: '面对威胁或危险时的自我保护性情绪',
+                question: '你害怕的背后，是什么在乎的东西可能受到伤害？',
+                derivatives: ['紧张', '焦虑', '惊慌', '担忧', '恐慌', '畏惧', '不安', '警惕']
+            },
+            '信任': {
+                definition: '一种安全感和确信感，相信他人或环境是可靠的',
+                question: '你愿意交付信任的，是因为看到了什么？',
+                derivatives: ['接纳', '钦佩', '尊重', '依赖', '放心', '坦诚', '归属', '亲密']
+            },
+            '厌恶': {
+                definition: '对某些事物产生的强烈排斥感',
+                question: '你厌恶的，是否在提醒你什么界限？',
+                derivatives: ['反感', '轻蔑', '憎恶', '排斥', '鄙视', '嫌弃', '不耐', '厌倦']
+            },
+            '惊讶': {
+                definition: '面对意外情况时的突然反应',
+                question: '这份惊讶，打破了你什么预期？',
+                derivatives: ['震惊', '诧异', '困惑', '惊奇', '惊叹', '措手不及', '意外', '不解']
+            },
+            '期待': {
+                definition: '对未来某种结果的向往和希望',
+                question: '你期待的背后，藏着什么样的渴望？',
+                derivatives: ['希望', '憧憬', '兴奋', '渴望', '好奇', '向往', '热切', '期盼']
+            }
+        };
+
+        let activeEmotion = null;
+
+        // 初始化粒子效果
+        function initParticles() {
+            if (window.particlesJS) {
+                const isMobile = window.innerWidth <= 768;
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { 
+                            value: isMobile ? 40 : 80, 
+                            density: { enable: true, value_area: 800 } 
+                        },
+                        color: { value: ['#7C3AED', '#9F7AEA', '#C4B5FD'] },
+                        shape: { type: 'circle' },
+                        opacity: {
+                            value: 0.5,
+                            random: true,
+                            anim: { enable: true, speed: 1, opacity_min: 0.1 }
+                        },
+                        size: {
+                            value: 4,
+                            random: true,
+                            anim: { enable: true, speed: 2, size_min: 0.1 }
+                        },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#9F7AEA',
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: 'none',
+                            random: true,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: !isMobile, mode: 'repulse' },
+                            onclick: { enable: true, mode: 'push' }
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+        }
+
+        // 生成情绪轮盘
+        function renderEmotionWheel() {
+            const wheel = document.getElementById('emotionWheel');
+            wheel.innerHTML = '';
+
+            Object.entries(emotionsData).forEach(([emotion, data]) => {
+                const card = document.createElement('div');
+                card.className = 'emotion-card';
+                card.innerHTML = `
+                    <div class="emotion-name">${emotion}</div>
+                    <div class="emotion-definition">${data.definition}</div>
+                    <div class="emotion-question">${data.question}</div>
+                `;
+
+                card.onclick = () => toggleEmotion(emotion, card);
+                wheel.appendChild(card);
+            });
+        }
+
+        // 切换情绪展开
+        function toggleEmotion(emotion, cardElement) {
+            const data = emotionsData[emotion];
+            const allCards = document.querySelectorAll('.emotion-card');
+            
+            // 如果点击的是已激活的卡片，则收起
+            if (activeEmotion === emotion) {
+                cardElement.classList.remove('active');
+                const derivatives = cardElement.querySelector('.emotion-derivatives');
+                if (derivatives) {
+                    derivatives.remove();
+                }
+                activeEmotion = null;
+                return;
+            }
+
+            // 收起其他所有卡片
+            allCards.forEach(card => {
+                card.classList.remove('active');
+                const derivatives = card.querySelector('.emotion-derivatives');
+                if (derivatives) {
+                    derivatives.remove();
+                }
+            });
+
+            // 展开当前卡片
+            cardElement.classList.add('active');
+            activeEmotion = emotion;
+
+            const derivativesDiv = document.createElement('div');
+            derivativesDiv.className = 'emotion-derivatives';
+            
+            data.derivatives.forEach(derivative => {
+                const item = document.createElement('div');
+                item.className = 'derivative-item';
+                item.textContent = derivative;
+                derivativesDiv.appendChild(item);
+            });
+
+            cardElement.appendChild(derivativesDiv);
+        }
+
+        // 显示页面
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                if (section.id === sectionId) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 切换移动端菜单
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const button = document.querySelector('.mobile-menu-button');
+            menu.classList.toggle('open');
+            button.textContent = menu.classList.contains('open') ? '✕' : '☰';
+        }
+
+        // 显示模态框
+        function showModal() {
+            const userInput = document.getElementById('userInput').value;
+            if (userInput.trim()) {
+                document.getElementById('modal').classList.add('show');
+            } else {
+                alert('请先写下你的感受');
+            }
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // 提交表单
+        function submitForm() {
+            const email = document.getElementById('emailInput').value;
+            if (email) {
+                alert('感谢您的参与！我们会尽快与您联系。');
+                closeModal();
+                document.getElementById('emailInput').value = '';
+                document.getElementById('expectationsInput').value = '';
+                document.getElementById('userInput').value = '';
+                
+                // 增加计数
+                incrementJoinCount();
+            } else {
+                alert('请填写邮箱地址');
+            }
+        }
+
+        // 提交加入我们表单
+        function submitJoinForm() {
+            const email = document.getElementById('joinEmail').value;
+            if (email) {
+                alert('🎉 欢迎加入知愈！我们会在内测开放时第一时间通知你。');
+                document.getElementById('joinEmail').value = '';
+                document.getElementById('joinExpectations').value = '';
+                
+                // 增加计数
+                incrementJoinCount();
+            } else {
+                alert('请填写邮箱地址');
+            }
+        }
+
+        // 增加加入人数
+        function incrementJoinCount() {
+            const countElement = document.getElementById('joinCount');
+            if (countElement) {
+                let currentCount = parseInt(countElement.textContent);
+                countElement.textContent = currentCount + 1;
+                // 保存到localStorage
+                localStorage.setItem('joinCount', currentCount + 1);
+            }
+        }
+
+        // 模拟实时增长的人数（可选）
+        function simulateRealTimeGrowth() {
+            setInterval(() => {
+                // 10%的概率增加1人
+                if (Math.random() < 0.1) {
+                    const countElement = document.getElementById('joinCount');
+                    if (countElement) {
+                        let currentCount = parseInt(countElement.textContent);
+                        countElement.textContent = currentCount + 1;
+                        localStorage.setItem('joinCount', currentCount + 1);
+                    }
+                }
+            }, 30000); // 每30秒检查一次
+        }
+
+        // 模拟在线人数波动
+        function simulateOnlineUsers() {
+            setInterval(() => {
+                const onlineElement = document.getElementById('onlineCount');
+                if (onlineElement) {
+                    // 在8-18之间随机波动
+                    const randomCount = Math.floor(Math.random() * 11) + 8;
+                    onlineElement.textContent = randomCount;
+                }
+            }, 15000); // 每15秒更新一次
+        }
+
+        // 显示实时活动提示
+        function showActivityNotification() {
+            const activities = [
+                { icon: '✍️', text: '刚刚有人提交了表单' },
+                { icon: '👀', text: '有人正在浏览情绪轮盘' },
+                { icon: '💭', text: '有人刚完成了感官写作' },
+                { icon: '🎯', text: '有新用户加入了知愈' },
+                { icon: '📝', text: '有人正在探索四阶训练' }
+            ];
+
+            setInterval(() => {
+                const indicators = document.querySelector('.activity-indicators');
+                if (!indicators) return;
+
+                // 移除旧的活动徽章
+                const oldBadge = indicators.querySelector('.activity-badge');
+                if (oldBadge) {
+                    oldBadge.remove();
+                }
+
+                // 随机选择一个活动
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                
+                // 创建新徽章
+                const badge = document.createElement('div');
+                badge.className = 'activity-badge';
+                badge.innerHTML = `
+                    <span class="activity-icon">${activity.icon}</span>
+                    <span>${activity.text}</span>
+                `;
+                
+                indicators.appendChild(badge);
+            }, 8000); // 每8秒更换一次活动
+        }
+
+        // 滚动时导航栏效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 点击模态框背景关闭
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+
+        // 页面加载时初始化
+        window.addEventListener('load', () => {
+            initParticles();
+            renderEmotionWheel();
+            
+            // 从localStorage加载或初始化加入人数
+            const savedCount = localStorage.getItem('joinCount');
+            const countElement = document.getElementById('joinCount');
+       if (savedCount && countElement) {
+                countElement.textContent = savedCount;
+            }
+            
+            // 启动所有模拟功能
+            simulateRealTimeGrowth();
+            simulateOnlineUsers();
+            showActivityNotification();
+        });
+    </script>
+</body>
+</html>
