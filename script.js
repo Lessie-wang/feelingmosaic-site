@@ -197,13 +197,24 @@
         // 提交表单
         function submitForm() {
             const email = document.getElementById('emailInput').value;
+            const expectations = document.getElementById('expectationsInput').value;
+            const userInput = document.getElementById('userInput').value;
+
             if (email) {
+                // 发送邮件到指定邮箱
+                sendEmailNotification({
+                    type: '情绪日记用户',
+                    email: email,
+                    expectations: expectations,
+                    userInput: userInput
+                });
+
                 alert('感谢您的参与！我们会尽快与您联系。');
                 closeModal();
                 document.getElementById('emailInput').value = '';
                 document.getElementById('expectationsInput').value = '';
                 document.getElementById('userInput').value = '';
-                
+
                 // 增加计数
                 incrementJoinCount();
             } else {
@@ -214,16 +225,55 @@
         // 提交加入我们表单
         function submitJoinForm() {
             const email = document.getElementById('joinEmail').value;
+            const expectations = document.getElementById('joinExpectations').value;
+
             if (email) {
+                // 发送邮件到指定邮箱
+                sendEmailNotification({
+                    type: '加入我们',
+                    email: email,
+                    expectations: expectations
+                });
+
                 alert('🎉 欢迎加入知愈！我们会在内测开放时第一时间通知你。');
                 document.getElementById('joinEmail').value = '';
                 document.getElementById('joinExpectations').value = '';
-                
+
                 // 增加计数
                 incrementJoinCount();
             } else {
                 alert('请填写邮箱地址');
             }
+        }
+
+        // 发送邮件通知
+        function sendEmailNotification(data) {
+            const targetEmail = 'yinji_aito@yeah.net';
+
+            // 使用 FormSubmit 服务发送邮件
+            fetch('https://formsubmit.co/ajax/' + targetEmail, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: `知愈 - 新的${data.type}注册`,
+                    type: data.type,
+                    email: data.email,
+                    expectations: data.expectations || '无',
+                    userInput: data.userInput || '无',
+                    time: new Date().toLocaleString('zh-CN')
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('邮件发送成功:', data);
+            })
+            .catch(error => {
+                console.error('邮件发送失败:', error);
+                // 即使发送失败也不影响用户体验
+            });
         }
 
         // 增加加入人数
